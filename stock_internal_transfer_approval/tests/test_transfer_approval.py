@@ -16,7 +16,7 @@ class TestTransferApproval(common.TransactionCase):
         self.Users = self.env["res.users"]
 
         self.group_io = self.env.ref(
-            "stock_internal_transfer_approval.group_warehouse_inventory_officer"
+            "stock_internal_transfer_approval.group_branch_inventory_officer"
         )
         self.group_manager = self.env.ref(
             "stock_internal_transfer_approval.group_stock_transfer_request_manager"
@@ -73,7 +73,7 @@ class TestTransferApproval(common.TransactionCase):
         self.product = self.Product.create(
             {
                 "name": "Test Product",
-                "type": "product",
+                "is_storable": True,
             }
         )
 

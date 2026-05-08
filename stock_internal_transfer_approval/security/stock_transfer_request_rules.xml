@@ -26,7 +26,7 @@
         <field name="name">Transfer Requests: source warehouse IO</field>
         <field name="model_id" ref="model_stock_transfer_request"/>
         <field name="domain_force">[('source_warehouse_id','=',user.home_warehouse_id.id)]</field>
-        <field name="groups" eval="[(4, ref('stock_internal_transfer_approval.group_warehouse_inventory_officer'))]"/>
+        <field name="groups" eval="[(4, ref('stock_internal_transfer_approval.group_branch_inventory_officer'))]"/>
         <field name="perm_read" eval="0"/>
         <field name="perm_write" eval="1"/>
         <field name="perm_create" eval="0"/>
@@ -59,7 +59,7 @@
         <field name="name">Transfer Request Lines: source warehouse IO</field>
         <field name="model_id" ref="model_stock_transfer_request_line"/>
         <field name="domain_force">[('request_id.source_warehouse_id','=',user.home_warehouse_id.id)]</field>
-        <field name="groups" eval="[(4, ref('stock_internal_transfer_approval.group_warehouse_inventory_officer'))]"/>
+        <field name="groups" eval="[(4, ref('stock_internal_transfer_approval.group_branch_inventory_officer'))]"/>
         <field name="perm_read" eval="1"/>
         <field name="perm_write" eval="0"/>
         <field name="perm_create" eval="0"/>

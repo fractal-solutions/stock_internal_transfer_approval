@@ -509,7 +509,7 @@ class StockPicking(models.Model):
                 req = picking.transfer_request_id
                 if req:
                     is_io = self.env.user.has_group(
-                        "stock_internal_transfer_approval.group_warehouse_inventory_officer"
+                        "stock_internal_transfer_approval.group_branch_inventory_officer"
                     )
                     is_dest_warehouse = (
                         picking.dest_warehouse_id

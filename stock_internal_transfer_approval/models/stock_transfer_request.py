@@ -117,7 +117,7 @@ class StockTransferRequest(models.Model):
     def _compute_can_validate_availability(self):
         user = self.env.user
         is_io = user.has_group(
-            "stock_internal_transfer_approval.group_warehouse_inventory_officer"
+            "stock_internal_transfer_approval.group_branch_inventory_officer"
         )
         for req in self:
             same_warehouse = (
@@ -163,7 +163,7 @@ class StockTransferRequest(models.Model):
                     "groups_id",
                     "in",
                     self.env.ref(
-                        "stock_internal_transfer_approval.group_warehouse_inventory_officer"
+                        "stock_internal_transfer_approval.group_branch_inventory_officer"
                     ).id,
                 ),
                 ("home_warehouse_id", "=", self.source_warehouse_id.id),
@@ -341,7 +341,7 @@ class StockTransferRequest(models.Model):
 
     def action_validate_availability(self):
         if not self.env.user.has_group(
-            "stock_internal_transfer_approval.group_warehouse_inventory_officer"
+            "stock_internal_transfer_approval.group_branch_inventory_officer"
         ):
             raise UserError(_("Only inventory officers can validate."))
         for req in self:
@@ -509,7 +509,7 @@ class StockTransferRequest(models.Model):
             return super().write(vals)
         if (
             user.has_group(
-                "stock_internal_transfer_approval.group_warehouse_inventory_officer"
+                "stock_internal_transfer_approval.group_branch_inventory_officer"
             )
             and not user.has_group(
                 "stock_internal_transfer_approval.group_stock_transfer_request_manager"

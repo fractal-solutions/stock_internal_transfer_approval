@@ -4,7 +4,7 @@
         <field name="name">stock.transfer.request.list</field>
         <field name="model">stock.transfer.request</field>
         <field name="arch" type="xml">
-            <tree string="Stock Transfer Requests"
+            <list string="Stock Transfer Requests"
                   decoration-info="state == 'availability_validated'"
                   decoration-warning="state == 'submitted'"
                   decoration-success="state in ('received','acknowledged')"
@@ -17,7 +17,7 @@
                 <field name="dest_warehouse_id"/>
                 <field name="picking_out_id"/>
                 <field name="picking_in_id"/>
-            </tree>
+            </list>
         </field>
     </record>
 
@@ -44,7 +44,7 @@
                             type="object"
                             string="Validate Availability"
                             class="btn-primary"
-                            groups="stock_internal_transfer_approval.group_warehouse_inventory_officer"
+                            groups="stock_internal_transfer_approval.group_branch_inventory_officer"
                             confirm="By validating availability, you authorize these quantities for transfer from your warehouse stock once approved. Do you want to continue?"
                             help="Only the source warehouse inventory officer (not the requester) can validate."
                             invisible="not can_validate_availability"/>
@@ -116,7 +116,7 @@
                     <notebook>
                         <page string="Products">
                             <field name="line_ids">
-                                <tree editable="bottom">
+                                <list editable="bottom">
                                     <field name="product_id"/>
                                     <field name="product_uom_id"/>
                                     <field name="source_qty_on_hand" optional="show"/>
@@ -124,7 +124,7 @@
                                     <field name="dest_qty_on_hand" optional="show"/>
                                     <field name="dest_qty_available" optional="hide"/>
                                     <field name="product_qty"/>
-                                </tree>
+                                </list>
                             </field>
                         </page>
                         <page string="Transfers">
@@ -166,7 +166,7 @@
     <record id="action_stock_transfer_request" model="ir.actions.act_window">
         <field name="name">Transfer Requests</field>
         <field name="res_model">stock.transfer.request</field>
-        <field name="view_mode">tree,form</field>
+        <field name="view_mode">list,form</field>
         <field name="search_view_id" ref="view_stock_transfer_request_search"/>
         <field name="context">{}</field>
     </record>
@@ -176,6 +176,6 @@
               parent="stock.menu_stock_transfers"
               action="action_stock_transfer_request"
               sequence="5"
-              groups="stock_internal_transfer_approval.group_stock_transfer_request_user,stock_internal_transfer_approval.group_stock_transfer_request_manager,stock_internal_transfer_approval.group_warehouse_inventory_officer"/>
+              groups="stock_internal_transfer_approval.group_stock_transfer_request_user,stock_internal_transfer_approval.group_stock_transfer_request_manager,stock_internal_transfer_approval.group_branch_inventory_officer"/>
 </odoo>
 

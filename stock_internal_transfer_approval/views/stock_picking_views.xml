@@ -43,10 +43,10 @@
             <xpath expr="//notebook" position="inside">
                 <page string="Approval History" invisible="not approval_required">
                     <field name="approval_history_ids" readonly="1">
-                        <tree>
+                        <list>
                             <field name="user_id"/>
                             <field name="note"/>
-                        </tree>
+                        </list>
                     </field>
                 </page>
             </xpath>

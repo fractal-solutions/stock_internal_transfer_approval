@@ -4,7 +4,7 @@
         <field name="name">Warehouse Inventory: pickings in own warehouse</field>
         <field name="model_id" ref="stock.model_stock_picking"/>
         <field name="domain_force">['|', '&amp;', ('picking_type_id.code','=','incoming'), ('dest_warehouse_id','=',user.home_warehouse_id.id), '&amp;', ('picking_type_id.code','in',['outgoing','internal']), ('src_warehouse_id','=',user.home_warehouse_id.id)]</field>
-        <field name="groups" eval="[(4, ref('stock_internal_transfer_approval.group_warehouse_inventory_officer'))]"/>
+        <field name="groups" eval="[(4, ref('stock_internal_transfer_approval.group_branch_inventory_officer'))]"/>
         <field name="perm_read" eval="0"/>
         <field name="perm_write" eval="1"/>
         <field name="perm_create" eval="1"/>
@@ -21,7 +21,7 @@
                     '&amp;', ('picking_id.picking_type_id.code','in',['outgoing','internal']), ('picking_id.src_warehouse_id','=',user.home_warehouse_id.id),
                 '&amp;', ('scrap_id', '!=', False), ('scrap_id.scrap_location_id.usage', '=', 'view')
         ]</field>
-        <field name="groups" eval="[(4, ref('stock_internal_transfer_approval.group_warehouse_inventory_officer'))]"/>
+        <field name="groups" eval="[(4, ref('stock_internal_transfer_approval.group_branch_inventory_officer'))]"/>
         <field name="perm_read" eval="0"/>
         <field name="perm_write" eval="1"/>
         <field name="perm_create" eval="1"/>
@@ -38,7 +38,7 @@
                     '&amp;', ('picking_id.picking_type_id.code','in',['outgoing','internal']), ('picking_id.src_warehouse_id','=',user.home_warehouse_id.id),
                 '&amp;', ('move_id.scrap_id', '!=', False), ('move_id.scrap_id.scrap_location_id.usage', '=', 'view')
         ]</field>
-        <field name="groups" eval="[(4, ref('stock_internal_transfer_approval.group_warehouse_inventory_officer'))]"/>
+        <field name="groups" eval="[(4, ref('stock_internal_transfer_approval.group_branch_inventory_officer'))]"/>
         <field name="perm_read" eval="0"/>
         <field name="perm_write" eval="1"/>
         <field name="perm_create" eval="1"/>
@@ -48,8 +48,8 @@
     <record id="rule_branch_inventory_location" model="ir.rule">
         <field name="name">Warehouse Inventory: locations in own warehouse</field>
         <field name="model_id" ref="stock.model_stock_location"/>
-        <field name="domain_force">['|', ('id','child_of', (user.home_warehouse_id and user.home_warehouse_id.view_location_id and user.home_warehouse_id.view_location_id.ids) or []), ('usage','=', 'transit')]</field>
-        <field name="groups" eval="[(4, ref('stock_internal_transfer_approval.group_warehouse_inventory_officer'))]"/>
+        <field name="domain_force">['|', ('id','child_of', (user.home_warehouse_id and user.home_warehouse_id.view_location_id and user.home_warehouse_id.view_location_id.id) or -1), ('usage','=', 'transit')]</field>
+        <field name="groups" eval="[(4, ref('stock_internal_transfer_approval.group_branch_inventory_officer'))]"/>
         <field name="perm_read" eval="0"/>
         <field name="perm_write" eval="1"/>
         <field name="perm_create" eval="1"/>
@@ -59,8 +59,8 @@
     <record id="rule_branch_inventory_quant" model="ir.rule">
         <field name="name">Warehouse Inventory: quants in own warehouse</field>
         <field name="model_id" ref="stock.model_stock_quant"/>
-        <field name="domain_force">['|', ('location_id','child_of', (user.home_warehouse_id and user.home_warehouse_id.view_location_id and user.home_warehouse_id.view_location_id.ids) or []), ('location_id.usage','=','transit')]</field>
-        <field name="groups" eval="[(4, ref('stock_internal_transfer_approval.group_warehouse_inventory_officer'))]"/>
+        <field name="domain_force">['|', ('location_id','child_of', (user.home_warehouse_id and user.home_warehouse_id.view_location_id and user.home_warehouse_id.view_location_id.id) or -1), ('location_id.usage','=','transit')]</field>
+        <field name="groups" eval="[(4, ref('stock_internal_transfer_approval.group_branch_inventory_officer'))]"/>
         <field name="perm_read" eval="0"/>
         <field name="perm_write" eval="1"/>
         <field name="perm_create" eval="1"/>
@@ -71,7 +71,7 @@
         <field name="name">Warehouse Inventory: own warehouse only</field>
         <field name="model_id" ref="stock.model_stock_warehouse"/>
         <field name="domain_force">['|', ('id','=',user.home_warehouse_id.id), ('id','in',user.allowed_request_warehouse_ids.ids)]</field>
-        <field name="groups" eval="[(4, ref('stock_internal_transfer_approval.group_warehouse_inventory_officer'))]"/>
+        <field name="groups" eval="[(4, ref('stock_internal_transfer_approval.group_branch_inventory_officer'))]"/>
         <field name="perm_read" eval="0"/>
         <field name="perm_write" eval="1"/>
         <field name="perm_create" eval="1"/>
@@ -82,7 +82,7 @@
         <field name="name">Warehouse Inventory: picking types in own warehouse</field>
         <field name="model_id" ref="stock.model_stock_picking_type"/>
         <field name="domain_force">[('warehouse_id','=',user.home_warehouse_id.id)]</field>
-        <field name="groups" eval="[(4, ref('stock_internal_transfer_approval.group_warehouse_inventory_officer'))]"/>
+        <field name="groups" eval="[(4, ref('stock_internal_transfer_approval.group_branch_inventory_officer'))]"/>
         <field name="perm_read" eval="0"/>
         <field name="perm_write" eval="1"/>
         <field name="perm_create" eval="1"/>

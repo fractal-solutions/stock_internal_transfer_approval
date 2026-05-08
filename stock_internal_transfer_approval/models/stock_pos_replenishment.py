@@ -55,7 +55,7 @@ class StockPosReplenishmentConfig(models.Model):
         "replenishment_config_id",
         "product_id",
         string="Allowed Products",
-        domain="[('type', '=', 'product')]",
+        domain="[('is_storable', '=', True)]",
         help="If set, only these products are included. Leave empty to include all storable products sold in POS.",
     )
     replenishment_mode = fields.Selection(
@@ -235,7 +235,7 @@ class StockPosReplenishmentConfig(models.Model):
             if not product_data:
                 continue
             product = Product.browse(product_data[0])
-            if product.type != "product":
+            if not product.is_storable:
                 continue
             sold_qty = row.get("qty", 0.0) or 0.0
             if sold_qty <= 0:
