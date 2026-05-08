@@ -1,0 +1,11 @@
+# -*- coding: utf-8 -*-
+
+from . import stock_warehouse
+from . import stock_location
+from . import stock_picking
+from . import stock_rule
+from . import res_users
+from . import stock_transfer_request
+from . import stock_transfer_request_replenishment
+from . import stock_pos_replenishment
+from . import res_config_settings

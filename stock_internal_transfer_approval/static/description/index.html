@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Stock Transfer Approval - Odoo App Description</title>
+</head>
+<body class="o_description">
+    <div class="container my-4">
+        <div class="row">
+            <div class="col-12 text-center">
+                <h1 class="font-weight-bold">Stock Transfer Approval</h1>
+                <p class="lead">
+                    Approval workflow for inter-warehouse stock transfers in Odoo 17.
+                </p>
+            </div>
+        </div>
+
+        <div class="row mt-4">
+            <div class="col-12">
+                <h2>What this module does</h2>
+                <ul>
+                    <li>Creates a dedicated transfer request flow for stock movements between warehouses.</li>
+                    <li>Requires source-side availability validation before managerial approval.</li>
+                    <li>Creates outgoing and incoming pickings as part of the approved process.</li>
+                    <li>Restricts receipt validation to the original requester in the destination warehouse.</li>
+                    <li>Supports optional POS replenishment requests that feed the same workflow.</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="row mt-3">
+            <div class="col-12 col-md-6">
+                <h3>Core controls</h3>
+                <ul>
+                    <li>Source warehouse stock availability check</li>
+                    <li>Warehouse-based approver assignment</li>
+                    <li>Approval history on generated pickings</li>
+                    <li>Transit location mapping for receiving warehouse resolution</li>
+                </ul>
+            </div>
+            <div class="col-12 col-md-6">
+                <h3>Typical use case</h3>
+                <ul>
+                    <li>A destination warehouse user requests stock from another warehouse.</li>
+                    <li>The source warehouse inventory officer validates available stock.</li>
+                    <li>A manager approves the request and Odoo creates the transfer documents.</li>
+                    <li>The requester receives and acknowledges the stock.</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="row mt-4">
+            <div class="col-12">
+                <h2>Screenshots</h2>
+            </div>
+            <div class="col-12 col-lg-6 mb-3">
+                <h4>Transfer request workflow</h4>
+                <img src="./screenshot-1.png" alt="Transfer request workflow" class="img-fluid border" />
+            </div>
+            <div class="col-12 col-lg-6 mb-3">
+                <h4>Approval and replenishment features</h4>
+                <img src="./screenshot-2.png" alt="Approval and replenishment features" class="img-fluid border" />
+            </div>
+        </div>
+
+        <div class="row mt-4">
+            <div class="col-12">
+                <h2>Installation</h2>
+                <p>
+                    Copy the <code>stock_internal_transfer_approval</code> addon folder into your Odoo addons path,
+                    update the Apps list, and install the module after satisfying its dependencies.
+                </p>
+                <p>
+                    No external activation service or license key is required for the module to run.
+                </p>
+            </div>
+        </div>
+
+        <div class="row mt-3 mb-4">
+            <div class="col-12">
+                <h2>License</h2>
+                <p>This module is released under <strong>LGPL-3</strong>.</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
